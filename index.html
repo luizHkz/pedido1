@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#180911">
+<title>Para Sara ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+:root{--bg:#10091c;--wine:#43206f;--rose:#d9a8ff;--cream:#f7efff;--muted:#cbb8df}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif}
+body{
+    overflow-x:hidden;
+    overflow-y:auto;
+    background:radial-gradient(ellipse at 50% 110%,#54258a 0%,#241238 48%,#0b0712 100%);
+}
+#stars,.petals{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;background:#ffe8ef;border-radius:50%;opacity:.0;animation:twinkle 4s infinite}
+@keyframes twinkle{0%,100%{opacity:.12;transform:scale(.7)}50%{opacity:.9;transform:scale(1.5)}}
+.petal{position:absolute;top:-10vh;color:#d9a8ff;opacity:.5;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(80px,115vh,0) rotate(480deg);opacity:0}}
+.screen{
+    position:fixed;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:58px 20px 28px;
+    overflow-y:auto;
+    overflow-x:hidden;
+    -webkit-overflow-scrolling:touch;
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(18px) scale(1.015);
+    transition:opacity 1s ease,transform 1s ease,visibility 1s;
+}
+
+.screen.active{
+    opacity:1;
+    visibility:visible;
+    transform:none;
+}
+
+.content{
+    width:min(760px,100%);
+    text-align:center;
+    position:relative;
+    z-index:2;
+    margin:auto;
+}
+.screen.active{opacity:1;visibility:visible;transform:none}
+.content{width:min(760px,100%);text-align:center;position:relative;z-index:2}
+.eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:10px;color:var(--rose);margin-bottom:24px}
+h1,h2{font-family:'Playfair Display',serif;font-weight:500;line-height:1.13;margin:0 auto 22px}
+h1{font-size:clamp(42px,8vw,82px)}h2{font-size:clamp(34px,6vw,60px)}
+p{font-size:clamp(15px,2.2vw,18px);line-height:1.9;color:var(--muted);font-weight:300;max-width:620px;margin:0 auto 28px}
+em{color:#ffd8e1}
+button{border:1px solid #d78ca3;background:linear-gradient(135deg,#8247b8,#48206f);color:#fff4f5;border-radius:999px;padding:15px 28px;font:500 13px 'DM Sans';letter-spacing:.08em;cursor:pointer;box-shadow:0 10px 35px #0005;transition:.3s}
+button:hover{transform:translateY(-3px);box-shadow:0 14px 42px #d46b9140}
+button.secondary{background:#ffffff0a;border-color:#ffffff40}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.line{width:64px;height:1px;background:#c77b94;margin:28px auto}
+.kuromi-banner{width:min(390px,88%);height:130px;margin:0 auto 22px;overflow:hidden;border:1px solid #c99cff88;border-radius:18px;box-shadow:0 0 35px #9c54d944}.kuromi-banner img{width:100%;height:100%;object-fit:cover;object-position:50% 8%;display:block}
+.photo-grid{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin:28px auto;max-width:620px}
+.photo{width:clamp(120px,25vw,180px);height:clamp(155px,32vw,225px);border:7px solid #fff0e9;background:linear-gradient(145deg,#59317e,#211332);box-shadow:0 15px 45px #0008;transform:rotate(-4deg);overflow:hidden;position:relative}
+.photo:nth-child(2){transform:rotate(3deg) translateY(12px)}.photo:nth-child(3){transform:rotate(-2deg) translateY(-5px)}
+.photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+.photo .placeholder{
+    display:none;
+}
+#photoInput{display:none}.upload{font-size:11px;color:#d9baff;text-decoration:underline;cursor:pointer}
+.letter{border:1px solid #c49aff55;background:#211333cc;padding:clamp(22px,5vw,42px);border-radius:4px;box-shadow:0 25px 80px #0005}
+.letter p{max-width:590px}
+.big-heart{font-size:clamp(54px,10vw,90px);color:#d59aff;text-shadow:0 0 45px #a95cff;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.12);text-shadow:0 0 65px #c48aff}}
+.progress{position:fixed;top:22px;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:10}
+.dot{width:5px;height:5px;border-radius:10px;background:#ffffff35;transition:.4s}.dot.on{width:22px;background:#e7a2b6}
+.music{position:fixed;right:18px;top:17px;z-index:20;font-size:11px;padding:10px 14px;background:#ffffff0b;border-color:#c49aff55}
+#musicInput{display:none}.music-note{position:fixed;left:18px;bottom:17px;color:#cbb1e8;font-size:10px;letter-spacing:.12em;z-index:5}
+.final-question{font-size:clamp(40px,8vw,76px);color:#ffe7ed}
+.signature{font:italic 22px 'Playfair Display';color:#f1b8c8;margin-top:24px}
+@media(max-width:480px){.music{right:10px;top:12px;padding:9px 11px}.progress{top:27px;left:20px;transform:none}.music-note{display:none}.screen{padding:58px 20px 25px}}
+/* FUNDO DECORADO COM KUROMIS */
+.kuromi-wallpaper {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.23;
+
+    background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKU74FiU4bOXWTwEiPCU7IeVL0FbiOinLMW9X1YupC_A&s=10);
+
+    background-repeat: repeat;
+    background-size: 145px 175px;
+}
+
+/* MANTÉM AS TELAS NA FRENTE DO FUNDO */
+.screen {
+    z-index: 1;
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+}
+</style>
+</head>
+<body>
+<div class="kuromi-wallpaper"></div>
+<div id="stars"></div><div class="petals" id="petals"></div>
+<div class="progress" id="progress"><i class="dot on"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+<button class="music" id="musicBtn">♫ Adicionar One Less Lonely Girl</button>
+<input id="musicInput" type="file" accept="audio/*">
+<audio id="audio" src="assets/innerbloom.mp3" loop></audio>
+<div class="music-note">UMA HISTÓRIA QUE COMEÇOU NO FIVEM</div>
+
+<section class="screen active" id="s0"><div class="content">
+<div class="eyebrow">uma pequena surpresa para você</div>
+<h1>Sara,<br><em>isso é para você.</em></h1>
+<div class="line"></div>
+
+<p>Preparei um cantinho especial. Só peço que você fique até o final… tem algo que eu quero muito te dizer.</p>
+<button onclick="start()">Começar nossa história&nbsp; ✨</button>
+</div></section>
+
+<section class="screen" id="s1"><div class="content">
+<div class="eyebrow">capítulo 01 · o acaso</div>
+<h2>Quem diria que tudo começaria… <em>de repente?</em></h2>
+<p>Você apareceu quando eu não estava procurando ninguém, e isso foi tão espontâneo e natural que me faz querer estar com você até hoje. Você é o motivo de os meus dias serem mais alegres e incríveis. Tornou-se uma pessoa muito importante para mim desde que nos conhecemos, e acordar todos os dias sabendo que tenho você ao meu lado... Não existem palavras para descrever isso.</p>
+<p>Em meio a tantos vai e vens, nós ainda continuamos nos escolhendo, e eu escolho você todos os dias para estar ao meu lado. Prometo ficar, cuidar de você e estar presente, assim como você faz por mim.</p>
+<button onclick="go(2)">E então, você chegou c:&nbsp; ♥</button>
+</div></section>
+
+<section class="screen" id="s2"><div class="content">
+<div class="eyebrow">capítulo 02 · você</div>
+<h2>Tudo em você que <em>me apaixona.</em></h2>
+<p>Seu jeito, seu sorriso, sua personalidade… Até nas coisas mais simples, você consegue deixar meus dias melhores. E quanto mais tempo eu passo com você, mais vontade tenho de ficar mais tempo com você.</p>
+<div class="photo-grid">
+<div class="photo">
+    <div class="placeholder">Minha foto favorita</div>
+    <img src="assets/sara1.jpeg" alt="Foto da Sara">
+</div>
+<div class="photo">
+    <div class="placeholder">Um momento especial</div>
+    <img src="assets/sara2.jpeg" alt="Foto da Sara">
+</div>
+<div class="photo">
+    <div class="placeholder">Um momento especial</div>
+    <img src="assets/sara3.jpeg" alt="Foto da Sara">
+</div>
+</div>
+<label class="upload" for="photoInput">+ adicionar fotos da Sara</label><input id="photoInput" type="file" accept="image/*" multiple>
+<div class="actions"><button onclick="go(3)">Quero te contar mais&nbsp; ♥</button></div>
+</div></section>
+
+<section class="screen" id="s3"><div class="content">
+<div class="eyebrow">capítulo 03 · de coração</div>
+<div class="letter">
+<h2>Sobre nós…</h2>
+<p>É você quem eu escolhi para levar para a vida. Não estou aqui apenas de passagem ou para ser mais um, mas sim para cuidar de você e construir uma vida ao seu lado.</p>
+<p>Nada do que eu digo é da boca para fora. Seja para viajar com você ou até mesmo ir à esquina, o mais importante sempre será a sua companhia, e não o lugar onde estamos. Não me canso de dizer o quanto você é incrível, guerreira, batalhadora e uma mulher maravilhosa.</p>
+<p>Saiba que estou aqui por nós e que sempre estarei, independentemente de qualquer situação. ❤️</p>
+</div>
+<div class="actions"><button onclick="go(4)">Tenho uma pergunta…</button></div>
+</div></section>
+
+<section class="screen" id="s4"><div class="content">
+<div class="eyebrow">o começo de algo nosso</div>
+<div class="big-heart">♥</div>
+<h2 class="final-question">Sara,<br>você quer passar essa vida ao meu lado?</h2>
+<p>Quero que essa seja a primeira página de uma história linda que a gente vai escrever juntos.</p>
+<div class="actions"><button onclick="yes()">SIM, EU ACEITO! ❤️</button><button class="secondary" onclick="yes()">É CLARO QUE SIM! ♥</button></div>
+<div class="signature">Com todo o meu carinho. ❤️</div>
+</div></section>
+
+<section class="screen" id="s5"><div class="content">
+<div class="eyebrow">e assim começa…</div>
+<div class="big-heart">♥</div>
+<h1>Nosso primeiro<br><em>capítulo.</em></h1>
+<p>Que nossas histórias, nossos planos, nossas risadas sejam perfeitas e únicas, meu amor.</p>
+<div class="signature">Eu e você, Sara. ❤️</div>
+</div></section>
+
+<script>
+const screens=[...document.querySelectorAll('.screen')],dots=[...document.querySelectorAll('.dot')];
+let current=0;
+function go(n){screens[current].classList.remove('active');current=n;screens[current].classList.add('active');dots.forEach((d,i)=>d.classList.toggle('on',i===Math.min(n,4)));}
+function start(){
+    const a = document.getElementById('audio');
+    const btn = document.getElementById('musicBtn');
+
+    a.volume = 0.2;
+
+    a.play().then(() => {
+        btn.textContent = '♫ Pausar música';
+    }).catch(() => {
+        btn.textContent = '♫ Tocar One Less Lonely Girl';
+    });
+
+    go(1);
+}
+function yes(){go(5);for(let i=0;i<24;i++)setTimeout(()=>heartBurst(),i*90)}
+function heartBurst(){const h=document.createElement('div');h.textContent=['♥','♡','✦'][Math.floor(Math.random()*3)];h.style.cssText=`position:fixed;left:${Math.random()*100}vw;top:${65+Math.random()*30}vh;color:#f2a5bb;font-size:${16+Math.random()*25}px;z-index:30;pointer-events:none;transition:transform 3s,opacity 3s`;document.body.append(h);requestAnimationFrame(()=>{h.style.transform=`translate(${Math.random()*120-60}px,-${180+Math.random()*300}px) rotate(${Math.random()*80}deg)`;h.style.opacity=0});setTimeout(()=>h.remove(),3200)}
+const stars=document.getElementById('stars');for(let i=0;i<90;i++){let s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*5+'s';s.style.animationDuration=2+Math.random()*5+'s';stars.append(s)}
+const petals=document.getElementById('petals');for(let i=0;i<18;i++){let p=document.createElement('span');p.className='petal';p.textContent='✿';p.style.left=Math.random()*100+'%';p.style.animationDuration=12+Math.random()*18+'s';p.style.animationDelay=-Math.random()*25+'s';p.style.fontSize=10+Math.random()*13+'px';petals.append(p)}
+document.getElementById('photoInput').addEventListener('change',e=>{[...e.target.files].slice(0,3).forEach((f,i)=>{let url=URL.createObjectURL(f),box=document.querySelectorAll('.photo')[i];let img=box.querySelector('img');img.src=url;img.style.display='block';box.querySelector('.placeholder').style.display='none'})});
+const audio = document.getElementById('audio');
+const musicBtn = document.getElementById('musicBtn');
+
+audio.src = 'assets/oneless.mpeg';
+audio.volume = 0.2;
+
+audio.play().then(() => {
+    musicBtn.textContent = '♫ Pausar música';
+}).catch(() => {
+    musicBtn.textContent = '♫ Tocar One Less Lonely Girl';
+});
+
+musicBtn.addEventListener('click', () => {
+    if (audio.paused) {
+        audio.play();
+        musicBtn.textContent = '♫ Pausar música';
+    } else {
+        audio.pause();
+        musicBtn.textContent = '♫ Tocar One Less Lonely Girl';
+    }
+});
+</script>
+</body></html>
